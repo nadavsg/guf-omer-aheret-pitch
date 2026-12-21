@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>גוף אומר אחרת - גרסה 16</title><meta name="claude:search" content="A dark, cinematic pitch website for a psychological drama TV series: a title gate, a side menu, the logline, the series engine, eight episodes in detail, characters, mood stills and the creators. Background music plays with a mute button.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@300;400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Layout: a fixed side rail with four chapters; a dark reel of text columns and full-bleed stills. */
+:root{--ink:#06090a;--deep:#0c1416;--steel:#9fb8b6;--paper:#e7e4dc;--dim:#7f8c8b;--wound:#b0372c;--tape:#8fd6b0;
+--display:"Bellefair","Frank Ruhl Libre","David",Georgia,serif;--body:"Heebo","Assistant","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace;--rail:210px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;background:var(--ink);color:var(--paper);font-family:var(--body);font-weight:300;font-size:clamp(16.5px,1.1vw,19px);line-height:1.85}
+body.locked{overflow:hidden}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.065;background-size:220px 220px;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}}
+#gate{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-items:center;text-align:center;transition:opacity 1.6s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate .t{font-family:var(--display);font-size:clamp(64px,13vw,170px);line-height:.95;color:#fff}
+#gate .s{color:var(--dim);letter-spacing:.32em;font-size:12px;margin:18px 0 44px}
+#gate button{font:inherit;cursor:pointer;background:none;color:var(--paper);border:1px solid rgba(231,228,220,.35);padding:13px 46px;letter-spacing:.3em;font-size:13px}
+#gate button:hover,#gate button:focus-visible{border-color:var(--paper);outline:none}
+#gate .quiet{display:block;margin:18px auto 0;border:0;color:var(--dim);letter-spacing:.2em;font-size:11px}
+/* rail */
+nav.rail{position:fixed;z-index:45;top:0;bottom:0;right:0;width:var(--rail);padding:calc(34px + env(safe-area-inset-top,0px)) max(26px,env(safe-area-inset-right,0px)) 26px 22px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(270deg,rgba(6,9,10,.92),rgba(6,9,10,.55) 80%,transparent)}
+nav.rail .brand{font-family:var(--display);font-size:30px;color:#fff;line-height:1;margin-bottom:26px}
+nav.rail a{font-family:var(--mono);font-size:11.5px;letter-spacing:.28em;color:var(--dim);text-decoration:none;padding:7px 0;border-inline-start:1px solid transparent;padding-inline-start:12px;transition:color .4s,border-color .4s}
+nav.rail a:hover,nav.rail a:focus-visible,nav.rail a.on{color:#fff;border-color:var(--wound);outline:none}
+nav.rail .spacer{flex:1}
+#snd{font-family:var(--mono);font-size:11px;letter-spacing:.2em;background:none;border:1px solid rgba(159,184,182,.3);color:var(--steel);padding:9px 12px;cursor:pointer;text-align:center}
+#snd:hover,#snd:focus-visible{border-color:var(--paper);color:#fff;outline:none}
+#snd[aria-pressed="true"]{color:var(--wound);border-color:var(--wound)}
+main{margin-right:var(--rail)}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000}
+.hero img,.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kb{animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-2%,1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,10,.15) 35%,rgba(6,9,10,.94) 94%)}
+.hero .in{position:absolute;z-index:2;bottom:8vh;right:0;left:0;padding-inline:max(28px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-left,0px))}
+.hero .t{font-family:var(--display);font-size:clamp(70px,12vw,190px);line-height:.85;color:#fff}
+.hero .sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--steel);margin-top:16px}
+.col{max-width:41rem;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.col section{padding-block:clamp(54px,9vh,110px) 0}
+.opener h1{display:none}
+.kicker,.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--steel);margin-bottom:14px}
+.subtitle{font-family:var(--display);font-size:26px;color:var(--steel);margin:0}
+.meta{color:var(--dim);font-size:.9em}
+.logline{font-family:var(--display);font-size:clamp(25px,3vw,36px);line-height:1.35;color:#fff;margin:26px 0 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.5vw,68px);line-height:1;margin:0 0 22px;color:#fff;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;font-size:26px;color:#fff;margin:0}
+p{margin:0 0 1.05em}b{font-weight:600;color:#fff}
+.small{font-size:.9em;color:var(--dim)}
+.vo{font-family:var(--display);font-size:1.2em;color:#ddd;border-inline-start:2px solid var(--wound);padding:2px 16px}
+.char{border-top:1px solid rgba(159,184,182,.16);padding:16px 0}.char .role{font-size:.85em;color:var(--dim);margin-bottom:4px}
+.ep{border-top:1px solid rgba(159,184,182,.16);padding:24px 0}
+.ep .n{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--steel)}.ep h3{font-size:32px;margin:2px 0 8px}
+.ep.turn h3{color:#e9b0a8}
+.clock{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--wound)}
+.cliff{background:rgba(176,55,44,.08);border-inline-start:2px solid var(--wound);padding:10px 16px}.cliff b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--wound);font-weight:400}
+.script{background:#ebe7de;color:#141414;font-family:"David","Frank Ruhl Libre",serif;font-size:16.5px;line-height:1.55;padding:48px 8%;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.script p{margin:0 0 10px}.script .sh{font-weight:bold}.script .ch{margin:13px 0 0;padding-inline-start:36%}
+.script .di{padding-inline-start:20%;padding-inline-end:16%}.script .fz{text-align:center;letter-spacing:.35em;color:#8d2a24;font-weight:bold;margin:18px 0}
+.script .tape{font-family:var(--mono);font-size:13.5px;color:#1f5e40;background:#dfe9e2;border-inline-start:3px solid #3d8a63;padding:7px 12px}.script .tr{text-align:left}
+.still{position:relative;height:84svh;min-height:400px;overflow:hidden;margin:clamp(54px,9vh,110px) 0 0}
+.still::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(6,9,10,.75));pointer-events:none}
+.still figcaption,.g figcaption{position:absolute;z-index:3;bottom:22px;right:0;left:0;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--steel)}
+#images .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.g{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#000;max-width:100%}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.g:hover img{transform:scale(1.06)}
+.vhs .scan{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.vhs .osd{position:absolute;z-index:3;top:16px;right:20px;font-family:var(--mono);color:var(--tape);font-size:14px;letter-spacing:.15em;text-shadow:2px 0 rgba(255,0,80,.45),-2px 0 rgba(0,200,255,.45)}
+.vhs img{animation:jit 5.5s steps(1) infinite}@keyframes jit{0%,92%,100%{transform:none}93%{transform:translate(-3px,1px)}95%{transform:translate(2px,0)}}
+.end{text-align:center;padding-block:90px}
+.poster{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);line-height:1.15;color:#fff}
+.legal{font-size:12.5px;color:var(--dim);max-width:38rem;margin:30px auto 0}
+@media (max-width:820px){:root{--rail:0px}nav.rail{top:auto;left:0;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(6,9,10,.94)}
+ nav.rail .brand{display:none}nav.rail .spacer{display:none}nav.rail a{padding:4px 0;padding-inline-start:0;border:0}#images .grid{grid-template-columns:1fr}main{padding-bottom:60px}}
+@media (prefers-reduced-motion:reduce){.kb,.grain,.vhs img{animation:none!important}.g img{transition:none}}
+
+.eplist .en{font-family:var(--mono);font-size:12px;color:var(--wound);display:inline-block;width:26px}
+.eplist .t b{color:#e9b0a8}
+.eplist p{margin:0;padding:8px 0;border-top:1px solid rgba(159,184,182,.16)}
+.tool,.now{padding:10px 16px;margin:10px 0;font-size:.95em}
+.tool{background:rgba(143,214,176,.06);border-inline-start:2px solid var(--tape)}
+.tool b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--tape);font-weight:400}
+.now{background:rgba(159,184,182,.07);border-inline-start:2px solid var(--steel)}
+.now b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--steel);font-weight:400}
+.small{font-size:.88em;color:var(--dim)}
+</style>
+</head>
+<body class="locked">
+<div class="grain" aria-hidden="true"></div>
+<div id="gate"><div>
+  <div class="t">גוף אומר אחרת</div>
+  <div class="s">דרמה פסיכולוגית · שמונה פרקים</div>
+  <button id="enter" type="button">כניסה</button>
+  <button id="enterQuiet" class="quiet" type="button">בלי מוזיקה</button>
+</div></div>
+
+<nav class="rail" aria-label="ניווט">
+  <div class="brand">גוף אומר אחרת</div>
+  <a href="#pitch">הפיץ'</a>
+  <a href="#episodes">הפרקים</a>
+  <a href="#images">תמונות</a>
+  <a href="#about">מי אנחנו</a>
+  <a href="#goal">המטרה</a>
+  <div class="spacer"></div>
+  <button id="snd" type="button" aria-pressed="false">השתק מוזיקה</button>
+</nav>
+<audio id="a1" preload="auto"></audio><audio id="a2" preload="auto"></audio>
+
+<main>
+<header class="hero" id="pitch">
+  <img class="kb" src="images/01 עין.png" alt="">
+  <div class="in"><div class="t">גוף אומר אחרת</div><div class="sub">דרמה פסיכולוגית · 8 × 45 דק' · נדב גלעדי ומעיין בשן</div></div>
+</header>
+<div class="col">
+
+<section id="pitch-open" class="opener">
+<div class="kicker">דרמה פסיכולוגית | 8 פרקים | 45 דקות | 18+ | חלקים ממנה מבוססים על סיפורים אמיתיים</div>
+<h1>גוף אומר אחרת</h1>
+<p class="subtitle">כל האמת מאחורי השקר</p>
+<p class="meta">נדב גלעדי ומעיין בשן. על פי דמותה האמיתית של מעיין בשן, מומחית לשפת גוף.</p>
+<p class="logline">מעיין בשן, מומחית שפת הגוף שישראל מכירה מהמסך, בדמותה האמיתית, נלחמת שבע עשרה שנה על אסיר הרצח המפורסם במדינה, משוכנעת שהוא חף מפשע. ובאותה שיטה בדיוק, עשרים שנה אחרי שהכול התחיל, היא משחררת נער שהודה שערף את הראש של אבא שלו.</p>
+<p class="meta" style="margin-top:10px">על הנייר זאת סדרה על מומחית לשקרים. המומחית בסדרה הזאת טועה.</p>
+<p>הסדרה נפרשת על עשרים שנה, מ-2006 ועד 2026, וקופצת ביניהן. כל פרק בנוי משלושה חוטים. תיק אחד שנפתח ונסגר באותו פרק. שנה אחת בתיק זדורוב. וצעד אחד ב-2026, מול המצלמה של במאי צעיר שמתקרב אליה בלי שהיא מרגישה, ומוביל אותה אל הטעות הגדולה של חייה.</p>
+</section>
+
+<section>
+<div class="lbl">מה אמיתי כאן</div>
+<h2>היא קיימת. התיק קיים. והיא טועה</h2>
+<p>מעיין בשן אמיתית, והיא כותבת את הסדרה הזאת איתנו. תיק זדורוב אמיתי, והאמת בו לא ידועה עד היום. ובסדרה שהיא עצמה שותפה לה, המומחית טועה. אין עוד סדרה שבה המומחית האמיתית חתומה על הטעות של הדמות שלה.</p>
+<p>ומכאן המנוע. הרגע שבו הזמן נמתח רץ גם על חומר ארכיון אמיתי שפורסם, כמו השחזור שזדורוב עשה אחרי המעצר, בכפוף לבדיקה משפטית. הצופה קורא פנים אמיתיות יחד עם מעיין, באותה מהירות, עם אותם כלים, ולא יודע, כמוה, אם הוא צודק.</p>
+</section>
+
+<section>
+<div class="lbl">על מה הסדרה</div>
+<h2>אי אפשר לשקר לה</h2>
+<p>מעיין בשן יודעת מתי משקרים לה. היא למדה את זה בגיל אחת עשרה, במטבח של שכנים במושב, עם הגב לדלת. היא קפאה אז, ומאז היא לא מפסיקה להסתכל.</p>
+<p>וזה לא הופך אותה לנחמדה. בפגישה הראשונה עם נער שהודה ברצח, היא לא שואלת אם הוא עשה את זה. היא שואלת "הראש היה כבד?", ומסתכלת מה הפנים שלו עושות בשנייה שאחרי. היא לא שואלת אם אתה משקר. היא שואלת על מה.</p>
+<p>היא משקרת לך בכוונה, שקר קטן, רק כדי לראות איך אתה מגיב. היא מספרת בדיחה בדיוק ברגע הלא נכון, כי בצחוק אנשים שוכחים לשמור על הפנים. היא לא יושבת אף פעם עם הגב לדלת. היא לא מתנצלת, לא מחבקת, ולא טורחת להיות אהובה. להיות צודקת חשוב לה יותר. אנשים נשארים לידה כי היא רואה אותם, לא כי נעים להם. יש רק אדם אחד שמחזיר לה באותו מטבע, אבריאל, החוקר שהיא השפילה, והיא צריכה אותו יותר משהיא מוכנה להודות.</p>
+<p>המשפט שלה: "אני לא שואלת אם. אני שואלת על מה." זאת המתנה שלה, וזה גם מה שהיא חושבת על בני אדם. היא לא גאון מושלם. היא טועה, ולפעמים בגדול.</p>
+<p>ב-2006 היא בת שלושים, בהיריון, ולומדת שפת גוף מספרים ומשקופיות בכיתה. ואז עובד שיפוצים מאוקראינה מודה ברצח של ילדה בקצרין, ומעיין רואה בסרטון החקירה משהו שאף אחד אחר לא רואה. זה הרגע שבו התיאוריה נהיית עבודה. שבע עשרה שנים אחר כך, ב-2023, בית המשפט בנצרת מזכה את רומן זדורוב מחמת הספק, שניים מול אחת. הפרקליטות ממשיכה להגיד שהראיות מצביעות עליו. מי רצח, אף אחד לא יודע.</p>
+<p>הסדרה קופצת על פני השנים האלה, לא לפי הסדר, כמו שזיכרון עובד וכמו שאובססיה עובדת. בכל פרק מעיין קוראת אדם, ובכל פרק הקריאה עולה לה במשהו. את הסוף של זדורוב כולם כבר יודעים. את הסוף של עומרי, נער שהודה ב-2026 שרצח את אבא שלו, אף אחד לא יודע, וזה הסוף שהסדרה בנויה אליו. בסוף העונה מעיין מפעילה עליו את כל מה שלמדה, ומנקה אותו. היא טועה.</p>
+<p>עומרי הוא לא זדורוב, והטעות בו לא אומרת שום דבר על זדורוב. היא אומרת משהו על מעיין: מי שחיכתה שבע עשרה שנה לשמוע "זוכה", רואה את זדורוב בכל נער מבוהל.</p>
+</section>
+
+<section>
+<div class="lbl">הקול</div>
+<h2>היא לא מסבירה את עצמה</h2>
+<p>ברוב הזמן אנחנו לא שומעים מה מעיין חושבת. אנחנו רואים מה היא עושה לאנשים: שאלה עוקצנית, שתיקה ארוכה מדי, חיוך במקום הלא נכון. אנחנו מנחשים מה היא ראתה, ולפעמים מבינים רק בסוף הסצנה.</p>
+<p>הקול שלה נכנס רק ברגע אחד: כשהיא מפענחת אדם. אז הזמן נמתח, ואנחנו נכנסים לראש שלה, שומעים אותה קוראת את הפנים שמולה, ולפעמים נכנסים איתה גם לראש של האדם עצמו. אבל מה שאנחנו רואים שם הוא מה שהיא מנחשת, לא מה שקרה. ובסוף העונה נגלה שבראש של עומרי היא ראתה בעיקר את עצמה. זה הרגע היחיד שבו היא מדברת איתנו, ולכן הוא שווה משהו.</p>
+<p>ובראש היא גם היחידה שמפחדת. בחוץ היא חדה ובטוחה. בפנים היא מהססת, סופרת, מתקנת את עצמה, ולפעמים טועה בזמן אמת: היא אומרת לעצמה "משקר", והאדם אומר את המשפט הבא, והיא מבינה שלא. רק מול עומרי, בסוף, הקול שבראש בלי שום היסוס. זה הסימן שהיה צריך להפחיד אותה.</p>
+<p class="vo">"הוא מחייך בצד הלא נכון של הפה. שמונה עשרה שנה אני ישנה ליד הגבר הזה, ועכשיו אני סופרת לו מצמוצים."</p>
+</section>
+
+<section>
+<div class="lbl">החתימה של הסדרה</div>
+<h2>הזמן נמתח</h2>
+<p>כשמעיין באמת קוראת אדם, שום דבר לא עוצר. הכול נעשה איטי, מאוד איטי. המוזיקה ממשיכה ונמתחת, השיחה ממשיכה, ואנחנו נכנסים לראש שלה. ובתוך האיטיות, אחת אחרי השנייה, עולות ההבעות שאף אחד בחדר לא רואה: זווית פה שנמשכת לשבריר שנייה, עפעף שעולה, נשימה שנעצרת לפני "עם אשתי". מעיין מדברת דרכן, בקול שבראש. זה המקום היחיד בסדרה שבו שומעים אותו.</p>
+<p>זה קורה פעם או פעמיים בפרק, כשמשהו באמת על הכף, ולא כטקס קבוע. כשהיא משנה דעה, אותו רגע חוזר באיטיות, ואנחנו רואים בו הבעה שפספסנו בפעם הראשונה. ובסוף העונה, מול עומרי, הרגע האיטי חלק ובטוח מתמיד, וזה הסימן היחיד שהיה צריך להפחיד אותה.</p>
+<p>את 1987 שלה אי אפשר להאט. כשזה חוזר אליה, זה חוזר בפילם, חד ושורף, במהירות אמיתית.</p>
+</section>
+
+<section>
+<div class="lbl">מה לוקחים הביתה</div>
+<h2>כלי אחד בכל פרק</h2>
+<p>בכל אחד משבעת הפרקים הראשונים מעיין משתמשת בכלי אחד אמיתי מהעבודה שלה, ונותנת לנו אותו במשפט אחד: מה רואים, ומה זה חושף. אלה כלים שמעיין מלמדת, והצופה יכול לנסות אותם מחר בבוקר, על הבוס, על הילד, על עצמו. בפרק השמיני היא מפעילה את כל השבעה על נער אחד.</p>
+</section>
+
+<section>
+<div class="lbl">המסגרת</div>
+<h2>הסרט עליה</h2>
+<p>2026. עומרי, בן 17, הודה שרצח את אבא שלו. הגופה נמצאה בדירה בלי ראש, והראש לא נמצא עד היום. אין נשק, אין עד, אין מצלמת אבטחה. יש הודאה אחת, ובלי ההודאה אין תיק. ובהודאה חסר הפרט היחיד שרק הרוצח יכול לדעת: איפה הראש. זה הטיעון של ההגנה, ומעיין בונה עליו את כל חוות הדעת. ההגנה מבקשת ממעיין חוות דעת שזאת הודאת שווא. אם בית המשפט יקבל אותה, הנער יוצא הביתה.</p>
+<p>באותו שבוע מגיע יונתן, במאי דוקומנטרי צעיר, ומבקש לצלם עליה סרט. שם העבודה שלו: "האישה ששחררה את זדורוב". מעיין מתקנת אותו, בית המשפט זיכה, לא היא. את השם היא לא מבקשת לשנות. היא מסכימה, כי היא בטוחה שתשלוט בחדר. היא מומחית לשפת גוף, והוא בחור שקט עם מצלמה.</p>
+<p>יונתן לא הגיע במקרה, והשם של הסרט הוא הפיתיון. לא כדי להכניס אותה לתיק, היא כבר בפנים, אלא כדי להכניס אותו לחדר שלה: לשבת לידה, לשמוע מה היא רואה, ולאסוף עליה משהו אם תתהפך. עומרי הוא האח הקטן שלו, אח מצד האמא. לאבא שנרצח הוא לא היה בן, ואין ביניהם שום קשר גלוי: שם משפחה אחר ובית אחר. לדיונים הוא לא מגיע, "בגלל הסרט". הוא שואל שאלות קטנות ומחכה. אם היא אי פעם שיקרה. אם היא אי פעם ראתה משהו ולא אמרה. היא עונה, כי הבית שלה ריק ומישהו סוף סוף שואל אותה. היא לא מצליחה לקרוא אותו, וזה משגע אותה, אז היא מתחילה לבחון אותו. אומרת לו שעורך הדין של עומרי פורש מהתיק, שהיא שוקלת לסגת, שראתה אותו מחוץ לבית המעצר. שקרים קטנים, כדי לראות מה הפנים שלו יעשו. והוא עובר כל מבחן. כל מבחן שהוא עובר צריך להפחיד אותה יותר. קרוב לסוף היא אומרת לו "אתה מסתיר משהו", והוא מתוודה. הווידוי אמיתי. בגלל זה הוא עובד.</p>
+<p>שני קווי זמן: 2006 עד 2023, שבע עשרה השנים של זדורוב, בקפיצות. ו-2026, מול המצלמה של יונתן. ובין לבין, בהבזקים, 1987.</p>
+</section>
+
+<section>
+<div class="lbl">השותף</div>
+<h2>אבריאל</h2>
+<p>אבריאל שמש היה פעם מישהו. איש שב"כ שחשף שחיתות ושילם על זה בקריירה. היום הוא חוקר פרטי שאף אחד לא מתקשר אליו, ותיק זדורוב הוא הסיכוי האחרון שלו לחזור. הוא לוקח את מעיין כי היא נותנת לו רעיונות שלא עלו לו בראש, ויש לה חוש שאי אפשר ללמד.</p>
+<p>והיא טובה ממנו. בחמש דקות היא רואה מה שהוא חקר חצי שנה, והוא מתחיל לפחד שהיא תמצא את מה שהוא לא מצא. הוא מנסה להיפטר ממנה וחוזר, כי בלעדיה התיק מת. היא צריכה את הראש הפלילי שלו ואת הדלתות שהוא עוד יכול לפתוח. כל פרק הוא עוד סיבוב ביניהם: מי לוקח את הקרדיט, מי מסתיר ממי, ומי ייעלם קודם. וכשמגיע התיק של עומרי, הוא אומר לה מהדקה הראשונה שהיא טועה. הוא צודק.</p>
+</section>
+
+<section>
+<div class="lbl">העונה</div>
+<h2>שמונה פרקים</h2>
+<p>במחצית הראשונה מעיין עולה. היא צודקת בתיק אחרי תיק, דוחקת את אבריאל הצידה, הופכת לשם שההגנה מתקשרת אליו, והקריאות שלה נעשות חדות ובטוחות. בפרק 5 היא טועה, בפומבי, על אדם חף מפשע, ומשם הכול מתהפך. במחצית השנייה היא נלחמת להוכיח שהיא עדיין רואה. בסוף היא מקבלת את זדורוב, מחמת הספק, ומשחררת את הנער הלא נכון.</p>
+<div class="eplist">
+<p><span class="en">1</span><b>כולם טועים.</b> 2006. סטודנטית בהיריון רואה בסרטון חקירה הודאת שווא. הכיתה צוחקת עליה, והיא מוצאת את מי שהעתיק בבוחן. <i>הכלי: פחד אמיתי מול פחד מוצג.</i></p>
+<p><span class="en">2</span><b>השחיתות הלא נכונה.</b> 2008. היא צודקת ומשפילה את אבריאל, ומשקרת בפעם הראשונה כדי להיכנס לכלא. <i>הכלי: המשולש: הגוף, הפה, והרגע.</i></p>
+<p><span class="en">3</span><b>הילדה מירושלים.</b> 2010. ילדה עם עיניים אמיתיות ומילים שאולות. ובאותו שבוע זדורוב מורשע. <i>הכלי: דפוסי עיניים.</i></p>
+<p><span class="en">4</span><b>טינדר.</b> 2014. היא פיתיון לנוכל, נהנית מזה יותר מדי, והוא מגיע עד הבית שלה. <i>הכלי: הקול.</i></p>
+<p class="t"><span class="en">5</span><b>הטעות.</b> 2015. פוסט אחד שלה שורף מורה חף מפשע. מכאן הכול מתהפך. <i>הכלי: קו הבסיס.</i></p>
+<p><span class="en">6</span><b>תשעים ותשעה.</b> אחרי 7 באוקטובר. היא מחפשת מפלצת בסרטוני החקירה של מחבלי הנוח'בה, ואבא שלה מספר לה על הנאצים. ומשם, 1987. <i>הכלי: דליפה.</i></p>
+<p><span class="en">7</span><b>הפתעה.</b> 2023. הבית נשבר על חשד אחד. וב-2026 יונתן מתוודה, וזאת מלכודת. <i>הכלי: הסתרה היא לא שקר.</i></p>
+<p><span class="en">8</span><b>מחמת הספק.</b> זדורוב מזוכה. ושלוש שנים אחר כך, מעיין משחררת נער שערף את הראש של אבא שלו. <i>כל שבעת הכלים.</i></p>
+</div>
+<p class="small">כל פרק בפירוט, עם הכלי שלו וסוף הפרק, בנספח.</p>
+</section>
+
+<section id="episodes">
+<div class="lbl">העונה בפירוט</div>
+<h2>הפרקים בפירוט</h2>
+
+<div class="ep"><div class="n">פרק 1 | 2026, 2006</div><h3>כולם טועים</h3>
+<p>2026: מעיין צופה בפעם המאה בסרטון החקירה של עומרי, הנער שהודה שערף את הראש של אבא שלו. מאחוריה, יונתן מכוון מצלמה. חתך ל-2006: מעיין בת שלושים, בהיריון עם נוגה, בשנה השנייה של לימודי שפת גוף, ועד עכשיו הכול היה תיאוריה. בחדשות, עובד שיפוצים מאוקראינה נעצר ברצח ילדה בקצרין, והודה. בלילה היא צופה בשחזור שוב ושוב, והזמן נמתח: הפחד שלו נראה לה כמו פחד של ילד שמסכים עם כל מבוגר שצועק. בשיעור למחרת היא אומרת שזאת הודאת שווא. המרצה מחייך, הכיתה צוחקת. היא לא מתווכחת. היא שואלת "מי פה העתיק בבוחן של שבוע שעבר?", מסתכלת עשר שניות, ומצביעה על שלושה. אחד מהם מתחיל לצחוק מהר מדי. המרצה מפסיק לחייך. בשורה האחרונה יושב אורח שהוזמן לדבר על חקירות: אבריאל.</p>
+<p class="tool"><b>הכלי</b>פחד אמיתי מול פחד מוצג. פחד אמיתי עולה במצח ובעפעפיים לשבריר שנייה ונעלם, ופחד מוצג יושב בפה ונשאר יותר מדי זמן. זה חושף מי באמת מפחד, ומי רק מראה לנו שהוא מפחד.</p>
+<div class="cliff"><b>סוף הפרק</b>2026. יונתן מכבה את המצלמה ושואל, כבדרך אגב, למה דווקא התיק של עומרי. היא מסתכלת עליו, מחכה שהזמן יימתח, והוא לא נמתח. היא לא מצליחה לקרוא אותו.</div></div>
+
+<div class="ep"><div class="n">פרק 2 | 2008, 2026</div><h3>השחיתות הלא נכונה</h3>
+<p>אבריאל עוקב חצי שנה אחרי קצין בכיר שחשוד בשוחד, ומביא את מעיין לפגישה מול חבר ותיק מהשירות. היא רואה את הקצין משקר, ומול כל החדר היא אומרת לאבריאל שהוא טועה: הקצין שיקר, אבל לא על הכסף. הוא היה במחלקה סגורה, אצל הבן שלו. היא צודקת, ואבריאל מושפל מול האנשים היחידים שעוד כיבדו אותו. בתיק זדורוב: כדי לפגוש אותו בכלא, מעיין אומרת בכניסה שהיא משפחה. היא, שלא משקרת אף פעם. בבית, עידו מנתק שיחה כשהיא נכנסת למטבח. היא מחייכת אליו ופותחת רשימה חדשה בטלפון.</p>
+<p class="tool"><b>הכלי</b>המשולש: מה הגוף עושה, מה הפה אומר, ובאיזה רגע הם נפרדים. להיצמד רק לזה, בלי להוסיף סיפור. זה חושף שאדם משקר, אבל לא בהכרח על מה שחושדים בו.</p>
+<p class="now"><b>2026</b>עורך הדין של עומרי פורש על השולחן את התיק. אין נשק, אין עד, אין מצלמה, ואין ראש. "יש לי הודאה אחת," הוא אומר, "ובלי ההודאה אין להם כלום." מעיין מבטיחה לפרק אותה. מאחורי המצלמה, יונתן לא ממצמץ.</p>
+<div class="cliff"><b>סוף הפרק</b>הטלפון של עידו נדלק על השיש. הודעה ממספר לא שמור: "היא עוד לא יודעת, נכון?" מעיין מצלמת את המסך, ומחזירה את הטלפון בדיוק לאותה זווית על השיש.</div></div>
+
+<div class="ep"><div class="n">פרק 3 | 2010, 2026</div><h3>הילדה מירושלים</h3>
+<p>תיק משמורת בירושלים: אמא טוענת שהסבא פגע בנכדה בת שבע. העיניים של הילדה אומרות אמת, והמילים שלה שאולות. מישהו פגע בה, ומישהו אחר לימד אותה איך לספר. מעיין מנסה לקרוא את הסבא, ובמקום זה עולה פריים של שנייה מ-1987, בפילם: מטבח, מקרר, גב לדלת. באותו שבוע זדורוב מורשע. מעיין שומעת את זה ברדיו באוטו, בחניה של בית המשפט. אבריאל, שנעלב, נעלם לחודש, ומעיין מגלה שהיא מתגעגעת אליו. זה מרגיז אותה יותר מכל דבר אחר.</p>
+<p class="tool"><b>הכלי</b>דפוסי עיניים: איך העיניים נעות כשאדם נזכר במשהו שקרה לו, לעומת כשהוא מדקלם משהו שלימדו אותו. זה חושף את הפער בין חוויה לבין סיפור שמישהו אחר כתב.</p>
+<p class="now"><b>2026</b>הפגישה הראשונה עם עומרי, במעצר. היא לא שואלת אם הוא עשה את זה. היא שואלת "הראש היה כבד?". הוא מתפרק, והפחד שלו עולה במצח ונעלם, בדיוק כמו שהיא מלמדת. התגובה מושלמת, וזה מה שהיה צריך להדליק אצלה נורה. בחניה, יונתן מחכה ברכב, והידיים שלו רועדות על ההגה. מעיין רואה את זה דרך החלון ורושמת לעצמה: במאי צעיר, לחוץ מהסצנה.</p>
+<div class="cliff"><b>סוף הפרק</b>נוגה, בת שלוש, מסתכלת לה בעיניים: "אמא, למה את עושה פרצוף של שקר?" מעיין קופאת, כמו בגיל 11.</div></div>
+
+<div class="ep"><div class="n">פרק 4 | 2014, 2026</div><h3>טינדר</h3>
+<p>אבריאל חוזר עם תיק: נוכל שצד נשים באפליקציות. הוא צריך פיתיון. מעיין מדברת עם הנוכל בטלפון בזהות בדויה, ואבריאל מאזין מהרכב. היא קוראת את הקול שלו, משחקת בקול שלה, ונהנית מזה יותר מדי. משהו בו מוכר לה בצורה מטרידה, ומיד חוזרים לשותף מגיל 21: כרטיס אשראי שנדחה בתחנת דלק, תכשיטים שהשאירה כערבון. בתיק זדורוב, כתבה גדולה בעיתון מביאה את הפנים שלה לעמוד שלוש. יומיים אחר כך הנוכל שולח לה צילום של הבית שלה, בלי מילה. הוא כבר יודע מי היא. ובערב של יום הנישואים, כשהיא מגיעה למסעדה, עידו כבר לא שם.</p>
+<p class="tool"><b>הכלי</b>הקול: גובה, קצב ושתיקות. כשאדם עובר מזיכרון לתסריט, הקול עולה מעט, מאיץ ונעשה מסודר מדי. זה חושף את הרגע המדויק שבו השקר מתחיל.</p>
+<p class="now"><b>2026</b>יונתן מבקש לצלם אותה מנתחת את סרטון החקירה של עומרי, בקול, למצלמה. באמצע הוא שואל: "ומה אם הוא פשוט שחקן טוב?" היא צוחקת. בלילה, בחדר העריכה, הוא מריץ את הצחוק שלה שוב ושוב.</p>
+<div class="cliff"><b>סוף הפרק</b>הנוכל, עצור, מבקש לראות אותה. הוא מסתכל עליה רגע ארוך: "אני מכיר אותך. מישהו פגע בך כשהיית קטנה." היא מקיאה בשירותים של התחנה.</div></div>
+
+<div class="ep turn"><div class="n">פרק 5 | 2015 | ההיפוך</div><h3>הטעות</h3>
+<p>סרטון ויראלי: מורה בבית הספר של נוגה, חשוד בהטרדה. מעיין כותבת פוסט: "הגוף שלו מודה." אלפי שיתופים. תוך יומיים הוא מושעה, והשם שלו שרוף. נוגה מנסה להגיד לה שהוא לא כזה, ומעיין לא שומעת. אחרי שבוע מתברר שהוא חף מפשע. באותו חודש בית המשפט העליון דוחה את הערעור של זדורוב, וההרשעה נשארת. ההגנה מודיעה שהיא לא תצטרף אליה יותר, אבריאל אומר לכל מי שמוכן לשמוע שהוא הזהיר אותה, והאמא מחולון, היחידה שעוד התקשרה כל ערב, מפסיקה לענות.</p>
+<p class="tool"><b>הכלי</b>קו הבסיס: לפני שקוראים סימן, לומדים איך האדם נראה כשהוא רגוע. זה חושף את ההבדל בין לחץ לשקר, ומעיין, הפעם, דילגה עליו.</p>
+<div class="cliff"><b>סוף הפרק</b>2026. יונתן שואל: "ספרי לי על פעם שידעת את האמת ולא אמרת." מעיין מחייכת למצלמה ומספרת סיפור. אנחנו רואים שהוא לא קרה. גם יונתן רואה. הוא שומר את הקטע בתיקייה נפרדת, ומעכשיו יש לו עליה משהו.</div></div>
+
+<div class="ep"><div class="n">פרק 6 | 2024, 2026, 1987</div><h3>תשעים ותשעה</h3>
+<p>2024, כמה חודשים אחרי 7 באוקטובר. מבקשים ממעיין לנתח עשרות סרטוני חקירה של מחבלי נוח'בה. היא מחפשת את המפלצת ולא מוצאת. היא רואה פחד, גאווה, עייפות, אנשים רגילים. 2026: היא חוזרת לסרטון של עומרי, ורואה בו את זדורוב, ילד מבוהל שמסכים עם כל מי שצועק עליו. אבריאל צופה איתה ואומר: "תמיד יש אחוז קטן שחושב הפוך. את פשוט לא מחפשת אותו." היא נוסעת לאבא שלה, ניצול שואה, ושואלת איך אנשים רגילים עושים דברים כאלה. בפעם הראשונה הוא מדבר על הנאצים שהכיר מקרוב. לא על המפלצות, על הרגילים: השכן שהלשין ואחר כך הביא לחם, השומר שהראה תמונות של הילדים שלו. "הם לא נראו כמו מה שראית בטלוויזיה," הוא אומר. "הם נראו כמו כולם." ואז הוא שואל: "ומה עם האיש מהקייטנה? גם הוא נראה רגיל?" מכאן הפרק יורד, כמעט עד סופו, לתוך 1987.</p>
+<p class="tool"><b>הכלי</b>דליפה: רגש אמיתי דולף לפנים לשבריר שנייה, גם כשמנסים להסתיר אותו. זה חושף מה אדם מרגיש באמת, ואצל מי שלא דולף ממנו כלום, משהו חסר.</p>
+<div class="cliff"><b>סוף הפרק</b>אבריאל, בפתח הדלת: "הנער הזה משחק אותך." היא סוגרת לו את הדלת.</div></div>
+
+<div class="ep"><div class="n">פרק 7 | 2023, 2026</div><h3>הפתעה</h3>
+<p>2023, כמה שבועות לפני הכרעת הדין. בתיק אחר מעיין יודעת אמת שתהרוס שלושה ילדים, ובפעם הראשונה בוחרת לשתוק. באותו לילה היא מניחה מול עידו את הרשימה מהטלפון: חמש עשרה שנים של שיחות שניתק והודעות שמחק. היא קוראת אותו מושלם, והוא נשבר. הוא אומר שתכנן לה הפתעה ליום ההולדת. כבר חודשים. הוא ביקש שביום חמישי היא תהיה בבית בשבע בדיוק. היא לא מאמינה לו. הוא אורז תיק.</p>
+<p>2026: מול המצלמה, מעיין מסתכלת על יונתן רגע ארוך ואומרת: "אתה מסתיר משהו." והוא מספר לה מי זה עומרי. זאת אמת, והיא רואה שזאת אמת. הכתפיים שלה יורדות. סוף סוף היא קוראת אותו. מה שהוא לא מספר: בלילה של הרצח עומרי חזר הביתה, ויונתן הוא זה שזרק את הבגדים שלו. הווידוי הוא אמת קטנה שמכסה על אמת גדולה, ומעיין, שמלמדת את הכלי של הפרק הזה, שוכחת אותו בדיוק כשהוא הכי נחוץ. ואת מה ששמעה, שהבמאי שמצלם אותה הוא אח של הנאשם, היא לא מספרת לעורך הדין. מהרגע הזה היא שותפה.</p>
+<p class="tool"><b>הכלי</b>הסתרה היא לא שקר: הגוף של מי שמסתיר הפתעה נראה בדיוק כמו הגוף של מי שמסתיר בגידה. זה חושף שיש סוד, אבל אף פעם לא מה הוא.</p>
+<div class="cliff"><b>סוף הפרק</b>מעיין לבד בסלון מקושט ליום הולדת, עם בלונים שאף אחד לא יפוצץ. הכרטיס על העוגה בכתב היד של נוגה. היא קוראת אותו, ועדיין לא מאמינה.</div></div>
+
+<div class="ep"><div class="n">פרק 8 | מרץ 2023, 2026</div><h3>מחמת הספק</h3>
+<p>מרץ 2023, נצרת. זדורוב מזוכה, שניים מול אחת, מחמת הספק. הפרקליטות אומרת שהראיות מצביעות על אשמתו. מעיין קיבלה את מה שרצתה, והיא לבד. האמא מחולון שולחת לה הודעה אחת: "תודה." מעיין לא מצליחה לענות. 2026: יונתן כבר לא מצלם. מעיין מגישה חוות דעת על עומרי ומשתמשת בכל שבעת הכלים, אחד אחרי השני. אנחנו שומעים אותה על דוכן העדים, בקול שקט ובטוח, ובאותו זמן רואים מה עומרי עושה באמת. בית המשפט קובע שאי אפשר לסמוך על ההודאה, ובלי ההודאה אין תיק. הוא משתחרר. אבריאל צדק מההתחלה. היא נוסעת לפגוש את עומרי, והוא מסתכל עליה בפנים אחרות לגמרי. הוא מחייך. זה לא החיוך מהסרטון. "תגידי להם שיפסיקו לחפש את הראש," הוא אומר. "אני יודע איפה הוא." מולה יושב מישהו שלא מרגיש כלום, ויודע לייצר כל רגש שצריך. הפחד בסרטון, הבכי במעצר, הפנים שהתפרקו כששאלה על הראש, הכול נראה אמיתי, ולא היה שם כלום. איך הוא עשה את זה, ומי עזר לו, אולי אחיו ואולי משהו אחר, אנחנו לא יודעים. מה שבטוח: הוא יכול לשקר את הרגשות עצמם, וזה מה שהיא פספסה. כל הכלים שלה בנויים על רגש שדולף החוצה. אצלו אין מה שידלוף. והיא שומעת בראש את הקול של עצמה, בלי שום היסוס, ומבינה שזה בדיוק מה שהיה צריך להפחיד אותה. הזמן לא נמתח. רק היא, והוא, והשעון על הקיר.</p>
+<p class="tool"><b>הכלי</b>כל השבעה, על נער אחד. מה שהם לא חושפים: מי שמזייף את הרגש עצמו.</p>
+<p class="clock">השעון: הדיון בתשע. בעשר עומרי כבר בחוץ. ובשתיים נוגה טסה, ומעיין הבטיחה להסיע אותה לשדה.</p>
+<div class="cliff"><b>סוף העונה</b>עומרי מצלצל בדלת של אמא שלו. יונתן פותח לו ומחבק אותו. עומרי מסתכל מעבר לכתף שלו, ישר אלינו. חושך.</div></div>
+</section>
+<section id="people">
+<div class="lbl">האנשים</div>
+<h2>מי מסביבה</h2>
+<div class="char"><h3>מעיין בשן</h3><div class="role">30 ב-2006, 50 ב-2026. מומחית לשפת גוף, יועצת להגנה, אמא.</div><p>בת לאב ניצול שואה ולאם עיראקית. גדלה במושב, ובגיל 11 נפגעה מחבר של המשפחה. בגיל 21 התעלמה מתחושת בטן ושילמה על זה בשותף שנעלם עם הכסף ובשלוש עשרה שנים של החזרים. משקרת לך בכוונה כדי לראות מה תעשה, מצחיקה אותך כדי שתשכח לשמור על הפנים, ולא יושבת אף פעם עם הגב לדלת. לא מתנצלת ולא מחפשת שיאהבו אותה. מפחידה ברגע שהיא מתחילה להסתכל עליך. היא רוצה להוכיח שהיא רואה את האמת, ומה שהיא צריכה זה ללמוד לחיות בלי לדעת.</p></div>
+<div class="char"><h3>עידו</h3><div class="role">בעלה.</div><p>אדם טוב שנשוי לאישה שרואה דרכו. ב-2008 הוא מנתק שיחה כשהיא נכנסת למטבח, והיא פותחת רשימה בטלפון. את הרשימה הזאת היא תחזיק חמש עשרה שנה, והיא תשבור את הבית. הוא לא בוגד, אבל היא לא תאמין לו.</p></div>
+<div class="char"><h3>נוגה</h3><div class="role">נולדת ב-2007. 19 ב-2026.</div><p>הבת שהכי דומה לה. היא מתחילה לקרוא אנשים כמו אמא, ואת הראשונה היא קוראת את אמא. "את אוהבת אנשים, או שאת רק חוקרת אותם?"</p></div>
+<div class="char"><h3>יונתן</h3><div class="role">הבמאי, 2026.</div><p>שקט, מנומס, סבלני מדי. שואל שאלות קטנות ומחכה. האח הגדול של עומרי, מצד האמא, בשם משפחה אחר. הוא יודע שמעיין בתוך התיק של אחיו, והוא יודע מה אחיו עשה. היא לא.</p></div>
+<div class="char"><h3>עומרי</h3><div class="role">17, 2026.</div><p>נער שהודה שערף את הראש של אבא שלו, ולא יודע להגיד איפה הראש. הוא יכול לזייף כל רגש, ואף אחד, גם לא היא, לא רואה שמתחת אין כלום. בסרטון החקירה הוא נראה כמו כל ילד מבוהל. הוא יודע בדיוק איך הוא נראה.</p></div>
+<div class="char"><h3>האמא מחולון</h3><div class="role">אמא שכולה. הבן שלה נרצח, והתיק נסגר בלי אשם.</div><p>ניגשת למעיין אחרי הרצאה ונהיית החברה הכי קרובה שלה. מול האישה הזאת מעיין לא יכולה להרשות לעצמה לטעות.</p></div>
+<div class="char"><h3>ראובן, האבא</h3><div class="role">ניצול שואה.</div><p>מעט מילים. הוא יודע על רוע דברים שהבת שלו רק מנתחת. בפרק 6 היא באה אליו עם שאלה, והתשובה שלו פותחת את 1987.</p></div>
+</section>
+<section id="look">
+<div class="lbl">איך זה נראה ונשמע</div>
+<h2>אור חזק על דברים חשוכים</h2>
+<p>הסדרה מצלמת את הדברים הכי חשוכים באור הכי ישראלי שיש, בצבעים בהירים, כמעט פסטליים, עם אנרגיה. חקירה בצהרי יום בחולון, ריב בארוחת שישי, אולם בית משפט בנצרת עם מזגן רועש. אין לילות גשומים ואין עשן. האימה כאן יומיומית, מוארת היטב, ונראית כמו השכנים.</p>
+<p>שלושה מרקמים. ההווה נקי ומדויק. השנים של זדורוב צבועות בצבעים של התקופה שלהן, והשנה מופיעה על המסך בכל קפיצה. 1987 בפילם, חד ושורף. ולתוכם נחתך חומר ארכיון אמיתי מתיק זדורוב, מהחדשות ומהחקירות שפורסמו, כדי שהצופה ירגיש כל הזמן שחלק מהסיפור קרה באמת.</p>
+<p>המוזיקה עובדת בשתי שכבות. האחת מלווה את מעיין כשהיא קוראת אנשים: מיתרים נמוכים, נקישות, משהו שמחייך ומאיים באותו רגע. השנייה שייכת לבית ול-1987: פסנתר, צלילים בודדים עם הרבה אוויר ביניהם. כשהזמן נמתח, המוזיקה לא עוצרת. היא נמתחת יחד איתו, ותו אחד מחזיק שנייה שלמה.</p>
+</section>
+<section>
+<div class="lbl">למה עכשיו</div>
+<h2>אנשים כבר לא מאמינים לשום דבר</h2>
+<p>סרטונים מזויפים, קולות משוכפלים, פוליטיקאים שכל משפט שלהם הוא אינטרס. אנשים רוצים לדעת במי לבחור, אם להישאר או לעזוב, למי להאמין. הסדרה נותנת לצופה כלים אמיתיים להסתכל אחרת על אנשים, ומראה לו מה זה עולה למי שלא מפסיק להסתכל. הסיפור ישראלי מאוד, אבל השאלה שלו עוברת כל גבול: כמה אפשר לסמוך על העיניים של אדם אחד, כשמחליטים אם מישהו אחר ישב בכלא.</p>
+</section>
+
+<section>
+<div class="lbl">עונה 2</div>
+<h2>הסרט יוצא</h2>
+<p>הסרט של יונתן יוצא, ומעיין נהיית הפנים של כל תיק שמגיע לכותרות, דווקא אחרי שטעתה. ואז מתקשרים אליה מהמשטרה: משהו קרה בבית של עומרי. וזה הפורמט קדימה. בכל עונה תיק אמיתי אחד שמעיין ליוותה, ותיק בדיוני אחד שבו היא בטוחה, וטועה.</p>
+</section>
+
+</div>
+<figure class="still"><img class="kb" src="images/06 רחוב בשיכון בחורף.png" alt=""><figcaption>היא כבר יודעת מה אתה מסתיר</figcaption></figure>
+<section id="images" style="padding-block:clamp(54px,9vh,110px) 0">
+  <div class="col"><div class="lbl">תמונות</div><h2>העולם של הסדרה</h2></div>
+  <div class="grid"><figure class="g"><img loading="lazy" src="images/01 עין.png" alt=""><figcaption>העין. הקלטת משתקפת באישון.</figcaption></figure><figure class="g"><img loading="lazy" src="images/05 הזמן עוצר.png" alt=""><figcaption>הזמן עוצר.</figcaption></figure><figure class="g vhs"><img loading="lazy" src="images/04 ילדות VHS.png" alt=""><div class=scan></div><div class=osd>▶ PLAY</div><figcaption>ילדות שהיא ממציאה.</figcaption></figure><figure class="g"><img loading="lazy" src="images/03 אגרוף.png" alt=""><figcaption>חדר חקירות.</figcaption></figure><figure class="g"><img loading="lazy" src="images/02 אצבע על חלון.png" alt=""><figcaption>בפגישה עם לקוחה.</figcaption></figure></div>
+</section><div class="col">
+<section id="about">
+<div class="lbl">מי אנחנו</div>
+<h2>היוצרים</h2>
+<div class="char"><h3>מעיין בשן</h3><div class="role">יוצרת שותפה. הגיבורה האמיתית.</div><p>מומחית לשפת גוף ופרשנית לתקשורת לא מילולית, יותר מעשרים שנה בתחום. פרשנית קבועה בערוצים 12, כאן 11 ו-i24 וב-ynet, מגישת הפודקאסט "ניתוח גוף פתוח", ומרצה בחוג לפרופילאות פלילית באוניברסיטת אריאל. ליוותה את תיק זדורוב מקרוב שנים.</p></div>
+<div class="char"><h3>נדב גלעדי</h3><div class="role">יוצר, כותב ובמאי.</div><p>ביים פיצ'ר בקופרודוקציה של איטליה, גרמניה, ישראל וצרפת. זוכה פרס הסרט הקצר הטוב ביותר בפסטיבל סטוני ברוק, בתמיכת HBO. עובד בשנים האחרונות בצומת שבין קולנוע, פוסט-פרודקשן ובינה מלאכותית.</p></div>
+</section>
+<section id="goal">
+<div class="lbl">המטרה</div>
+<h2>מה אנחנו מחפשים</h2>
+<p>שותף לפיתוח ולהפקה: זכיין או גוף שידור שילווה איתנו את כתיבת הפיילוט ואת ספר הסדרה, ויפתח אותה לשוק הישראלי ולקופרודוקציה בינלאומית.</p>
+<p>מה כבר יש: מבנה עונה מלא, דמות אמיתית שהיא גם שותפה ליצירה, ושפה ויזואלית ומוזיקלית. הצעד הבא: פגישה.</p>
+</section>
+</div>
+<div class="col end"><p class="poster">כולם רוצים לדעת את האמת.<br>עד שהם מגלים כמה היא עולה.</p><p class="legal">על פי דמותה האמיתית של מעיין בשן, בהסכמתה ובשיתוף פעולה עמה. חלקים מהסדרה מבוססים על סיפורים אמיתיים, וחלק מהאירועים, מהדמויות ומלוח הזמנים של מעיין בתיק הם דרמטיזציה. התיק של עומרי בדיוני, ואין בו שום רמז לגבי תיק זדורוב. תיק זדורוב מופיע דרך מה שפורסם, בלי המחזה של הרצח ובלי דמויות של משפחת ראדה. שימוש בחומר ארכיון יהיה כפוף לבדיקה משפטית.</p></div>
+</main>
+
+<script>
+(function(){
+  var base="music/", list=["Nervous Habit.mp3","The Last Note.mp3","The Final Note.mp3"];
+  var A=[document.getElementById('a1'),document.getElementById('a2')],cur=0,idx=0,on=false,lvl=.32,fading=false,muted=false;
+  var snd=document.getElementById('snd');
+  function src(i){return base+encodeURIComponent(list[i%list.length]);}
+  function fade(a,to,ms,done){var f=a.volume,t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/ms);a.volume=Math.max(0,Math.min(1,f+(to-f)*k));if(k<1)requestAnimationFrame(st);else if(done)done();})(t0);}
+  function play(a){var p=a.play();if(p)p.catch(function(){});}
+  function start(){on=true;A[0].src=src(0);A[0].volume=0;play(A[0]);fade(A[0],lvl,2500);}
+  function cross(){if(fading)return;fading=true;var nx=1-cur;idx++;A[nx].src=src(idx);A[nx].volume=0;A[nx].muted=muted;play(A[nx]);
+    fade(A[cur],0,4000,function(){A[cur].pause();});fade(A[nx],lvl,4000,function(){cur=nx;fading=false;});}
+  A.forEach(function(a){a.addEventListener('timeupdate',function(){if(on&&a===A[cur]&&a.duration&&a.duration-a.currentTime<4.5)cross();});a.addEventListener('ended',function(){if(a===A[cur])cross();});});
+  function unlock(){A.forEach(function(a){a.muted=true;var p=a.play();if(p)p.then(function(){a.pause();a.muted=muted;}).catch(function(){a.muted=muted;});});}
+  function enter(m){if(m)unlock();document.getElementById('gate').classList.add('gone');document.body.classList.remove('locked');if(m)start();else{muted=true;snd.setAttribute('aria-pressed','true');snd.textContent='הפעל מוזיקה';}}
+  document.getElementById('enter').addEventListener('click',function(){enter(true)});
+  document.getElementById('enterQuiet').addEventListener('click',function(){enter(false)});
+  snd.addEventListener('click',function(){
+    if(!on){start();muted=false;}else{muted=!muted;}
+    A.forEach(function(a){a.muted=muted});
+    snd.setAttribute('aria-pressed',muted?'true':'false');snd.textContent=muted?'הפעל מוזיקה':'השתק מוזיקה';});
+  var links=[].slice.call(document.querySelectorAll('nav.rail a'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});}})},{rootMargin:'-40% 0px -55% 0px'});
+  ['pitch','images','about','goal'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+</script>
+</body>
+</html>
